@@ -1,6 +1,6 @@
 # Malzeme Laboratuvarı Isıl Deney Simülasyonu
 
-Bursa Teknik Üniversitesi Bilgisayar Mühendisliği Bölümü **Algoritmalar ve Programlama** dersi (2026-2027 Güz Dönemi) proje ödevi kapsamında C dili ile geliştirilmiş konsol tabanlı laboratuvar simülasyonudur.
+Bursa Teknik Üniversitesi Bilgisayar Mühendisliği Bölümü **Algoritmalar ve Programlama** dersi (2026-2027 Güz Dönemi) proje ödevi kapsamında C dili ile geliştirilmiş konsol tabanlı laboratuvar simülasyonu.
 
 ## Proje Hakkında
 Bu uygulama, bir malzeme mühendisinin laboratuvarda **8 farklı mühendislik malzemesi** (Alüminyum, Bakır, Demir, Gümüş, Altın, Kurşun, Titanyum ve Cam) üzerinde gerçekleştirdiği **9 farklı ısıl ve termomekanik deneyi** simüle eder. Tüm çıktılar mühendis adı ve sicil numarasıyla birlikte düzenli bir **"Deney Tutanağı"** formatında sunulur.

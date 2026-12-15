@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define MALZEME_SAYISI 8
+#define MALZEME_SAYISI 8 // Toplam malzeme sayisi
 #define C_SU 4186.0 // Suyun özgül ısısı
 
 // Yardımcı fonksiyon tanımları
@@ -13,7 +13,7 @@ void enBuyukEnKucuk(const double *sonuclar, int n, int *maxIndis, int *minIndis)
 void tutanakBasligiYazdir(const char *muhendisAd, const char *sicilNo, const char *deneyBilgisi);
 void sonucOzetiYazdir(const char * const *malzemeler, const double *sonuclar, const char *birim, int ondalik);
 
-// 9 Deney fonksiyonu tanımları
+// Deney fonksiyonu tanımları
 void deney1_IsiMiktari(const char * const *malzemeler, const double *c, const char *ad, const char *sicil);
 void deney2_SicaklikDegisimi(const char * const *malzemeler, const double *c, const char *ad, const char *sicil);
 void deney3_KutleOlcumu(const char * const *malzemeler, const double *rho, const char *ad, const char *sicil);
@@ -58,8 +58,8 @@ int main(void) {
 
     printf("=== MALZEME LABORATUVARI ISIL DENEY SIMULASYONU ===\n");
     printf("Muhendis Adi Soyadi: ");
-    fgets(muhendisAd, sizeof(muhendisAd), stdin);
-    *(muhendisAd + strcspn(muhendisAd, "\n")) = '\0';
+    fgets(muhendisAd, sizeof(muhendisAd), stdin); // Muhendisin ismini alma
+    *(muhendisAd + strcspn(muhendisAd, "\n")) = '\0'; //alt satıra geçme ("\n") karakterine pointer aritmetiği ile erişip \0 eklemek içindir
 
     printf("Laboratuvar Sicil No: ");
     fgets(sicilNo, sizeof(sicilNo), stdin);
@@ -79,7 +79,7 @@ int main(void) {
         printf("0. Cikis\n");
         printf("Seciminiz: ");
 
-        if (scanf("%d", &secim) != 1) {
+        if (scanf("%d", &secim) != 1) { // scanf yanlış girdide 0 döndürür bunu kullanarak doğru bir tamsayı girilip girilmediğini denetler
             printf("Uyari: Lutfen gecerli bir tam sayi giriniz!\n");
             tamponTemizle();
             secim = -1;
@@ -87,12 +87,12 @@ int main(void) {
         }
         tamponTemizle();
 
-        if (secim < 0 || secim > 9) {
+        if (secim < 0 || secim > 9) { // Dogru aralıkta secim yapildigini denetler
             printf("Uyari: Menu disi bir secim yaptiniz! Lutfen 0-9 arasi bir deger girin.\n");
             continue;
         }
 
-        switch (secim) {
+        switch (secim) { // girilen deneyi yapan fonksiyonu çağıran swtich case yapısıdır
             case 1:
                 deney1_IsiMiktari(malzemeler, ozgulIsi, muhendisAd, sicilNo);
                 yapilanDeneySayisi++;
@@ -139,16 +139,12 @@ int main(void) {
     return 0;
 }
 
-// ============================================================================
-// YARDIMCI FONKSİYONLAR
-// ============================================================================
-
-void tamponTemizle(void) {
+void tamponTemizle(void) { // tamponda kalan karakterleri temizleyerek sonsüz döngüye girmesini engeller
     int c;
     while ((c = getchar()) != '\n' && c != EOF);
 }
 
-// Kütle, uzunluk, alan, hacim, kalınlık ve güç gibi negatif olamayan değerler için
+// Kütle, uzunluk, alan, hacim, kalınlık ve güç gibi negatif olamayan değerler için mutlak değer alma ve sıfıra bölme koruması
 double pozitifDegerAl(const char *mesaj, int sifirOlabilirMi) {
     double deger;
     while (1) {
@@ -160,7 +156,6 @@ double pozitifDegerAl(const char *mesaj, int sifirOlabilirMi) {
         }
         tamponTemizle();
 
-        // KURAL 3.3: Negatif değerler SADECE ternary operatör (?:) ile mutlak değere çevrilir.
         deger = (deger < 0.0) ? -deger : deger;
 
         if (!sifirOlabilirMi && deger == 0.0) {
@@ -171,7 +166,7 @@ double pozitifDegerAl(const char *mesaj, int sifirOlabilirMi) {
     }
 }
 
-// Sıcaklık, sıcaklık farkı (Delta T) ve Deney 2'deki Q gibi negatif olabilen değerler için
+// Sıcaklık, sıcaklık farkı Q gibi negatif olabilen değerler için geçerli sayı alma fonksiyonu
 double reelDegerAl(const char *mesaj) {
     double deger;
     while (1) {
@@ -186,7 +181,7 @@ double reelDegerAl(const char *mesaj) {
     }
 }
 
-// KURAL 3.2: Pointer aritmetiği ile en büyük ve en küçük elemanın indisini bulma
+// Pointer aritmetiği kullanarak en büyük ve en küçük elemanı bulma
 void enBuyukEnKucuk(const double *sonuclar, int n, int *maxIndis, int *minIndis) {
     *maxIndis = 0;
     *minIndis = 0;
@@ -200,7 +195,7 @@ void enBuyukEnKucuk(const double *sonuclar, int n, int *maxIndis, int *minIndis)
     }
 }
 
-// KURAL 3.5: Deney tutanağı üst bilgisi
+// Deney tutanağı ana bilgi
 void tutanakBasligiYazdir(const char *muhendisAd, const char *sicilNo, const char *deneyBilgisi) {
     printf("\n============================================================\n");
     printf("                     DENEY TUTANAGI\n");
@@ -211,7 +206,7 @@ void tutanakBasligiYazdir(const char *muhendisAd, const char *sicilNo, const cha
     printf("------------------------------------------------------------\n");
 }
 
-// Tüm deneylerin ortak En Yüksek / En Düşük çıktısını formatlı yazdırır
+// Tüm deneylerin ortak En Yüksek / En Düşük çıktısını yazdırır
 void sonucOzetiYazdir(const char * const *malzemeler, const double *sonuclar, const char *birim, int ondalik) {
     int maxIndis = 0, minIndis = 0;
     enBuyukEnKucuk(sonuclar, MALZEME_SAYISI, &maxIndis, &minIndis);
@@ -222,10 +217,7 @@ void sonucOzetiYazdir(const char * const *malzemeler, const double *sonuclar, co
     printf("============================================================\n");
 }
 
-// ============================================================================
 // DENEY FONKSİYONLARI
-// ============================================================================
-
 void deney1_IsiMiktari(const char * const *malzemeler, const double *c, const char *ad, const char *sicil) {
     double m = pozitifDegerAl("Cismin kutlesi (m, kg): ", 1);
     double deltaT = reelDegerAl("Sicaklik degisimi (Delta T, C): ");
