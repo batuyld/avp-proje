@@ -17,11 +17,11 @@ Bu uygulama, bir malzeme mühendisinin laboratuvarda **8 farklı mühendislik ma
 9. **Isıl Denge (Kalorimetre) Deneyi** ($T_{son} = \frac{m_1 \cdot c \cdot T_1 + m_2 \cdot c_{su} \cdot T_2}{m_1 \cdot c + m_2 \cdot c_{su}}$)
 
 ## Teknik Özellikler
-- **Dil:** Standart C (C11) — Harici grafik arayüzü içermez.
-- **Veri Yapısı:** `struct` kullanılmadan aynı indisli paralel diziler.
-- **Bellek Yönetimi:** Her deneyde `malloc` ile dinamik sonuç dizisi tahsisi ve işlem sonunda `free` ile bellek iadesi.
-- **İşaretçi (Pointer) Aritmetiği:** Dizi elemanlarına `*(ptr + i)` biçiminde erişim.
-- **Girdi Doğrulama:** Negatif olamayan büyüklükler için ternary operatör (`?:`) ile mutlak değer dönüşümü ve sıfıra bölme hatalarına karşı koruma.
+- **Dil:** Standart C
+- **Veri Yapısı:** Paralel diziler kullanılmıştır.
+- **Bellek Yönetimi:** Her deneyde `malloc` ile dinamik sonuç dizisi tanımlanmış ve ardından `free` ile bellek iadesi.
+- **İşaretçi (Pointer) Aritmetiği:** Dizi elemanlarına doğrudan erişim sağlanmamış bunun yerine ise pointer aritmetiği kullanılmıştır.
+- **Girdi Doğrulama:** Negatif olamayan büyüklükler için ternary operatör ile mutlak değer dönüşümü ve sıfıra bölme hatalarına karşı koruma.
 
 ## Derleme ve Çalıştırma
 ```bash
